@@ -127,7 +127,7 @@ public class Selenium_Topic_32_Actions {
                       target.getCssValue("background-color")).asHex().toLowerCase(),"#03a9f4");
        }
        @Test
-       public void TC_07_DragandDropHTML6() throws IOException {
+       public void TC_07_DragandDropHTML5() throws IOException {
                driver.get("https://automationfc.github.io/drag-drop-html5/");
 //               WebElement source,target;
 //               source = driver.findElement(By.cssSelector("div#column-a"));
