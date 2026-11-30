@@ -119,7 +119,7 @@ public class Playwright_Topic_34_Actions {
         assertThat(page.locator("div#column-b>header")).hasText("A");
     }
     @AfterClass
-    public void afterClass(){
+    public void afterClass(){                                                                                              
         browser.close();
         playwright.close();
     }
