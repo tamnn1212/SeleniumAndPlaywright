@@ -1,7 +1,6 @@
 package selenium;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -14,7 +13,7 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-public class Selenium_Topic_34_PopUp {
+public class Selenium_Topic_35_PopUp {
     WebDriver driver;
     @BeforeClass
     public void beforeClass() {

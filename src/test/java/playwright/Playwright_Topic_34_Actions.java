@@ -106,7 +106,7 @@ public class Playwright_Topic_34_Actions {
         assertThat(target).hasText("Drag the small circle here.");
         source.dragTo(target);
         assertThat(target).hasText("You did great!");
-        assertThat(target).hasCSS("background-color","#rgb(3, 169, 244)");
+        assertThat(target).hasCSS("background-color","rgb(3, 169, 244)");
     }
     @Test
     public void TC_08_DragandDropHTML5() {

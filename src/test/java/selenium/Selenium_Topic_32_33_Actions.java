@@ -11,13 +11,12 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import javax.swing.*;
 import java.io.*;
 import java.nio.charset.Charset;
 import java.time.Duration;
 import java.util.List;
 
-public class Selenium_Topic_32_Actions {
+public class Selenium_Topic_32_33_Actions {
     WebDriver driver;
     Actions action;
     String osName = System.getProperty("os.name");
@@ -145,7 +144,7 @@ public class Selenium_Topic_32_Actions {
      public void afterClass() {
             driver.quit();
      }
-    public String getContentFile(String filePath) throws IOException {
+     public String getContentFile(String filePath) throws IOException {
         Charset cs = Charset.forName("UTF-8");
         FileInputStream stream = new FileInputStream(filePath);
         try {
