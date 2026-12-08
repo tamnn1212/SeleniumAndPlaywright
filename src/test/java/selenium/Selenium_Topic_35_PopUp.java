@@ -144,6 +144,43 @@ public class Selenium_Topic_35_PopUp {
            driver.findElement(By.xpath("//button[text()='Danh sách khóa học']")).click();
            Assert.assertEquals(driver.getCurrentUrl(),"https://vnk.edu.vn/lich-khai-giang/");
         }
+        @Test
+        public void TC_07_tiki_implicitlyWait() throws InterruptedException {
+            driver.get("https://tiki.vn/");
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+            By popupmkt = By.cssSelector("div#VIP_BUNDLE");
+            // vi popup k co treong element neu tat nen can count
+            if (!driver.findElements(popupmkt).isEmpty() && driver.findElements(popupmkt).get(0).isDisplayed()){
+                //close
+                driver.findElement(By.cssSelector("div#VIP_BUNDLE img[alt='close-icon']")).click();
+                Thread.sleep(1000);
+                Assert.assertEquals(driver.findElements(popupmkt).size(),0);
+            }
+            driver.findElement(By.cssSelector("input[data-view-id=\"main_search_form_input\"]")).sendKeys("son");
+            driver.findElement(By.xpath("//button[contains(text(),\"Tìm kiếm\")]")).click();
+            Thread.sleep(5000);
+            Assert.assertTrue(driver.findElement(By.xpath("//div[@class='breadcrumb']/a/span[text()='Kết quả tìm kiếm \"son\"']"))
+                    .isDisplayed());
+        }
+        @Test
+        public void TC_08_tiki_ExplicitWait() {
+            driver.get("https://tiki.vn/");
+            WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(5));
+            By popupmkt = By.cssSelector("div#VIP_BUNDLE");
+            By buttonSearch = By.xpath("//button[contains(text(),\"Tìm kiếm\")]");
+            By resultBreadCrumb = By.xpath("//div[@class='breadcrumb']/a[2]/span");
+            try {
+                wait.until(ExpectedConditions.visibilityOfElementLocated(popupmkt));
+                driver.findElement(By.cssSelector("div#VIP_BUNDLE img[alt='close-icon']")).click();
+                wait.until(ExpectedConditions.invisibilityOfElementLocated(popupmkt));
+                driver.findElement(By.cssSelector("input[data-view-id=\"main_search_form_input\"]")).sendKeys("son");
+            } catch (Exception e) {
+                driver.findElement(By.cssSelector("input[data-view-id=\"main_search_form_input\"]")).sendKeys("son");
+            }
+            wait.until(ExpectedConditions.elementToBeClickable(buttonSearch)).click();
+            Assert.assertEquals(wait.until(ExpectedConditions.visibilityOfElementLocated(resultBreadCrumb)).getText(),
+                    "Kết quả tìm kiếm \"son\"");
+         }
     @AfterClass
     public void afterClass() {
         driver.quit();
